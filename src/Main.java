@@ -1,35 +1,48 @@
+class InvalidCapacityException extends Exception {
+    public InvalidCapacityException(String message) {
+        super(message);
+    }
+}
 
-import java.util.*;
-import java.util.regex.*;
+class Bogie {
+    private String name;
+    private int capacity;
+
+    public Bogie(String name, int capacity) throws InvalidCapacityException {
+        if (capacity <= 0) {
+            throw new InvalidCapacityException("Capacity must be greater than zero");
+        }
+        this.name = name;
+        this.capacity = capacity;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getCapacity() {
+        return capacity;
+    }
+}
 
 public class Main {
     public static void main(String[] args) {
 
         System.out.println("======================================");
-        System.out.println("UC11 - Validate Train ID and Cargo Code");
+        System.out.println("UC14 - Handle Invalid Bogie Capacity");
         System.out.println("======================================\n");
 
-        Scanner sc = new Scanner(System.in);
+        try {
+            Bogie b1 = new Bogie("Sleeper", 72);
+            System.out.println("Created Bogie: " + b1.getName() + " -> " + b1.getCapacity());
 
-        System.out.print("Enter Train ID (Format: TRN-1234): ");
-        String trainId = sc.nextLine();
+            Bogie b2 = new Bogie("AC Chair", 0);
+            System.out.println("Created Bogie: " + b2.getName() + " -> " + b2.getCapacity());
 
-        System.out.print("Enter Cargo Code (Format: PET-AB): ");
-        String cargoCode = sc.nextLine();
+        } catch (InvalidCapacityException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
 
-        Pattern trainPattern = Pattern.compile("TRN-\\d{4}");
-        Pattern cargoPattern = Pattern.compile("PET-[A-Z]{2}");
-
-        Matcher trainMatcher = trainPattern.matcher(trainId);
-        Matcher cargoMatcher = cargoPattern.matcher(cargoCode);
-
-        boolean isTrainValid = trainMatcher.matches();
-        boolean isCargoValid = cargoMatcher.matches();
-
-        System.out.println("\nValidation Results:");
-        System.out.println("Train ID Valid: " + isTrainValid);
-        System.out.println("Cargo Code Valid: " + isCargoValid);
-
-        System.out.println("\nUC11 validation completed...");
+        System.out.println("\nUC14 exception handling completed...");
     }
 }
