@@ -1,23 +1,33 @@
-import java.util.ArrayList;
-import java.util.List;
+
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 public class Main {
-
     public static void main(String[] args) {
 
-        // Display welcome banner
-        System.out.println("=======================================");
-        System.out.println(" === Train Consist Management App === ");
-        System.out.println("=======================================\n");
+        System.out.println("======================================");
+        System.out.println("UC5 - Preserve Insertion Order of Bogies");
+        System.out.println("======================================");
 
-        // Create a dynamic list to store train bogies
-        List<String> trainConsist = new ArrayList<>();
+        // Create LinkedHashSet for train formation
+        Set<String> trainFormation = new LinkedHashSet<>();
 
-        // Display initial consist information
-        System.out.println("Train initialized successfully...");
-        System.out.println("Initial Bogie Count : " + trainConsist.size());
-        System.out.println("Current Train Consist : " + trainConsist);
+        // Add bogies
+        trainFormation.add("Engine");
+        trainFormation.add("Sleeper");
+        trainFormation.add("Cargo");
+        trainFormation.add("Guard");
 
-        System.out.println("\nSystem ready for operations...");
+        // Attempt to add duplicate
+        trainFormation.add("Sleeper"); // duplicate (ignored)
+
+        // Display final formation
+        System.out.println("\nFinal Train Formation:");
+        System.out.println(trainFormation);
+
+        System.out.println("\nNote:");
+        System.out.println("LinkedHashSet preserves insertion order and removes duplicates automatically.");
+
+        System.out.println("\nUC5 formation setup completed...");
     }
 }
