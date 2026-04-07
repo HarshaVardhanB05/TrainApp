@@ -1,35 +1,77 @@
-
 import java.util.*;
-import java.util.regex.*;
+import java.util.stream.Collectors;
 
-public class Main {
+public class TrainConsistApp {
+
+    // Bogie class
+    static class Bogie {
+        private String id;
+        private int capacity;
+
+        public Bogie(String id, int capacity) {
+            this.id = id;
+            this.capacity = capacity;
+        }
+
+        public int getCapacity() {
+            return capacity;
+        }
+
+        public String getId() {
+            return id;
+        }
+    }
+
     public static void main(String[] args) {
 
-        System.out.println("======================================");
-        System.out.println("UC11 - Validate Train ID and Cargo Code");
-        System.out.println("======================================\n");
+        // Step 1: Create dataset
+        List<Bogie> bogies = new ArrayList<>();
 
-        Scanner sc = new Scanner(System.in);
+        for (int i = 1; i <= 10000; i++) {
+            bogies.add(new Bogie("B" + i, (int)(Math.random() * 100)));
+        }
 
-        System.out.print("Enter Train ID (Format: TRN-1234): ");
-        String trainId = sc.nextLine();
+        // -------------------------------
+        // LOOP-BASED FILTERING
+        // -------------------------------
+        long startLoop = System.nanoTime();
 
-        System.out.print("Enter Cargo Code (Format: PET-AB): ");
-        String cargoCode = sc.nextLine();
+        List<Bogie> loopResult = new ArrayList<>();
+        for (Bogie b : bogies) {
+            if (b.getCapacity() > 60) {
+                loopResult.add(b);
+            }
+        }
 
-        Pattern trainPattern = Pattern.compile("TRN-\\d{4}");
-        Pattern cargoPattern = Pattern.compile("PET-[A-Z]{2}");
+        long endLoop = System.nanoTime();
+        long loopTime = endLoop - startLoop;
 
-        Matcher trainMatcher = trainPattern.matcher(trainId);
-        Matcher cargoMatcher = cargoPattern.matcher(cargoCode);
+        // -------------------------------
+        // STREAM-BASED FILTERING
+        // -------------------------------
+        long startStream = System.nanoTime();
 
-        boolean isTrainValid = trainMatcher.matches();
-        boolean isCargoValid = cargoMatcher.matches();
+        List<Bogie> streamResult = bogies.stream()
+                .filter(b -> b.getCapacity() > 60)
+                .collect(Collectors.toList());
 
-        System.out.println("\nValidation Results:");
-        System.out.println("Train ID Valid: " + isTrainValid);
-        System.out.println("Cargo Code Valid: " + isCargoValid);
+        long endStream = System.nanoTime();
+        long streamTime = endStream - startStream;
 
-        System.out.println("\nUC11 validation completed...");
+        // -------------------------------
+        // OUTPUT
+        // -------------------------------
+        System.out.println("Loop Result Count: " + loopResult.size());
+        System.out.println("Stream Result Count: " + streamResult.size());
+
+        System.out.println("Loop Time (ns): " + loopTime);
+        System.out.println("Stream Time (ns): " + streamTime);
+
+        // Verify results match
+        if (loopResult.size() == streamResult.size()) {
+            System.out.println("Results are consistent");
+        } else {
+            System.out.println("Results mismatch");
+        }
     }
 }
