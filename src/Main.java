@@ -1,23 +1,35 @@
-import java.util.ArrayList;
-import java.util.List;
+
+import java.util.*;
+import java.util.regex.*;
 
 public class Main {
-
     public static void main(String[] args) {
 
-        // Display welcome banner
-        System.out.println("=======================================");
-        System.out.println(" === Train Consist Management App === ");
-        System.out.println("=======================================\n");
+        System.out.println("======================================");
+        System.out.println("UC11 - Validate Train ID and Cargo Code");
+        System.out.println("======================================\n");
 
-        // Create a dynamic list to store train bogies
-        List<String> trainConsist = new ArrayList<>();
+        Scanner sc = new Scanner(System.in);
 
-        // Display initial consist information
-        System.out.println("Train initialized successfully...");
-        System.out.println("Initial Bogie Count : " + trainConsist.size());
-        System.out.println("Current Train Consist : " + trainConsist);
+        System.out.print("Enter Train ID (Format: TRN-1234): ");
+        String trainId = sc.nextLine();
 
-        System.out.println("\nSystem ready for operations...");
+        System.out.print("Enter Cargo Code (Format: PET-AB): ");
+        String cargoCode = sc.nextLine();
+
+        Pattern trainPattern = Pattern.compile("TRN-\\d{4}");
+        Pattern cargoPattern = Pattern.compile("PET-[A-Z]{2}");
+
+        Matcher trainMatcher = trainPattern.matcher(trainId);
+        Matcher cargoMatcher = cargoPattern.matcher(cargoCode);
+
+        boolean isTrainValid = trainMatcher.matches();
+        boolean isCargoValid = cargoMatcher.matches();
+
+        System.out.println("\nValidation Results:");
+        System.out.println("Train ID Valid: " + isTrainValid);
+        System.out.println("Cargo Code Valid: " + isCargoValid);
+
+        System.out.println("\nUC11 validation completed...");
     }
 }
