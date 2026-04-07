@@ -1,23 +1,30 @@
-import java.util.ArrayList;
-import java.util.List;
 
-public class Main {
+import java.util.HashMap;
+import java.util.Map;
 
+public class Main{
     public static void main(String[] args) {
 
-        // Display welcome banner
-        System.out.println("=======================================");
-        System.out.println(" === Train Consist Management App === ");
-        System.out.println("=======================================\n");
+        System.out.println("======================================");
+        System.out.println("UC6 - Map Bogie to Capacity (HashMap)");
+        System.out.println("======================================");
 
-        // Create a dynamic list to store train bogies
-        List<String> trainConsist = new ArrayList<>();
 
-        // Display initial consist information
-        System.out.println("Train initialized successfully...");
-        System.out.println("Initial Bogie Count : " + trainConsist.size());
-        System.out.println("Current Train Consist : " + trainConsist);
+        Map<String, Integer> bogieCapacityMap = new HashMap<>();
 
-        System.out.println("\nSystem ready for operations...");
+
+        bogieCapacityMap.put("Sleeper", 72);
+        bogieCapacityMap.put("AC Chair", 56);
+        bogieCapacityMap.put("First Class", 24);
+        bogieCapacityMap.put("Cargo", 120);
+
+
+        System.out.println("\nBogie Capacity Details:");
+
+        for (Map.Entry<String, Integer> entry : bogieCapacityMap.entrySet()) {
+            System.out.println(entry.getKey() + " -> " + entry.getValue());
+        }
+
+        System.out.println("\nUC6 bogie-capacity mapping completed ...");
     }
 }
